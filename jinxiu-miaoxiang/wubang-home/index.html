@@ -324,18 +324,18 @@ class AudioScene {
 const sound=new AudioScene();
 
 const rooms=[
- {w:2048,h:661,ground:550,spawn:1446,face:-1,targets:[['exit',46,64,60,308],['talk',1150,148,1150,221],['door',1532,103,1532,384]]},
+ {w:2048,h:661,ground:550,spawn:1446,face:-1,targets:[['exit',46,64,60,308],['talk',1150,148,1150,245],['door',1532,103,1532,384]]},
  {w:1603,h:687,ground:618,spawn:369,face:1,targets:[['door',369,102,316,518]]}
 ];
 const keys=new Set(),player={x:863,face:1,mode:'idle',frame:0,elapsed:0};
 let outside=0,cam=92,transition=null,cooldown=0,sew,wind,time=0,target=null,last=0;
 const opacity={door:0,talk:0,exit:0};
 const leftExit='https://liuruoyi1222-lgtm.github.io/forest-walk/jinxiu-miaoxiang/wubang/';
-// Match the destination's 199px standing sprite on its 2048 × 685 canvas.
+// Render the player 6% larger than the destination sprite in this scene.
 function playerHeight(){
  const homeScale=Math.min(innerWidth/1680,innerHeight/720);
  const nextScale=Math.min(innerWidth/2048,innerHeight/685);
- return 199*nextScale/homeScale
+ return 1.06*199*nextScale/homeScale
 }
 let standingHeight=playerHeight();
 window.addEventListener('resize',()=>standingHeight=playerHeight());
@@ -430,6 +430,7 @@ function icon([k,,,x,y],scale){
  const a=art[k==='exit'?'door':k];
  if(k==='talk'){
   c.save();c.globalAlpha=ease(alpha)*(.94+.06*sin(time*2));
+  c.shadowColor="rgba(58,43,32,.58)";c.shadowBlur=4;c.shadowOffsetY=1;
   c.drawImage(a,x-41,y-39+round(2*sin(time*2.4)),82,79);c.restore();return
  }
  c.save();c.translate(x,y);
@@ -461,7 +462,7 @@ function loop(now){
 async function boot(){
  await Promise.all(Object.values(sprites).flat().map(async f=>{const full=await decode(f.src);
   f.sourceWidth=full.width;
-  f.image=surface(round(full.width*210/1136),round(full.height*210/1136));
+  f.image=surface(round(full.width*222/1136),round(full.height*222/1136));
   const d=f.image.getContext('2d');d.imageSmoothingQuality='high';d.drawImage(full,0,0,f.image.width,f.image.height)}));
  (await Promise.all(originals.map(decode))).forEach(register);
  if(ready()){
