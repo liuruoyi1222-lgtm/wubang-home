@@ -2,8 +2,8 @@
 function createHomeStory(scene) {
   const stateKey = 'jinxiu-miaoxiang.wubang-home.skirt-intro.v1';
   const lines = [
-    [1,'w','“回来就好，别把事情放在心上。”','pauseSewing','idle',1350,42],
-    [2,'o','对不起，今天良公因为我们跟村里的人起了争执','lookUp','sew',1200,40],
+    [1,'o','对不起，今天良公因为我们跟村里的人起了争执','lookUp','sew',1200,40],
+    [2,'w','“回来就好，别把事情放在心上。”','pauseSewing','idle',1350,42],
     [3,'w','正好，我还有件事想和你说。','pauseSewing','curious',1100,42],
     [4,'w','我想给你做一套特别的盛装。','liftCloth','leanForward',1240,42],
     [5,'w','其他衣裳都已经准备好了，就差一条短裙。','sew','idle',1480,40],
