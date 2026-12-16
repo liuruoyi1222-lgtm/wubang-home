@@ -2,14 +2,14 @@
 function createHomeStory(scene) {
   const stateKey = 'jinxiu-miaoxiang.wubang-home.skirt-intro.v1';
   const lines = [
-    [1,'o','对不起，今天良公因为我们跟村里的人起了争执','lookUp','sew',1200,40],
-    [2,'w','“回来就好，别把事情放在心上。”','pauseSewing','idle',1350,42],
-    [3,'w','正好，我还有件事想和你说。','pauseSewing','curious',1100,42],
-    [4,'w','我想给你做一套特别的盛装。','liftCloth','leanForward',1240,42],
-    [5,'w','其他衣裳都已经准备好了，就差一条短裙。','sew','idle',1480,40],
-    [6,'w','我想教你做一条不一样的裙子，穿起来轻巧又好看。','explain','nod',1400,40],
-    [7,'o','听起来真漂亮！那我们什么时候做？','excited','idle',1060,37],
-    [8,'w','一会儿就去绣房吧。','relax','nod',1180,44]
+    [1,'o','“务榜，之前良公的事情，对不起，让你担心了。”','lookUp','sew',1200,40],
+    [2,'w','“回来就好，事情过去了就别放在心上。”','pauseSewing','idle',1350,42],
+    [3,'w','“我一直想给你做一套特别的盛装，\n其他衣裳都准备好了，就差一条短裙。”','liftCloth','curious',1400,40],
+    [4,'o','短裙？','curious','idle',850,44],
+    [5,'w','“短裙你穿起来肯定轻巧又好看”','relax','leanForward',1200,42],
+    [6,'w','“我想让你自己试着做一做，传承我的手艺。”','explain','nod',1400,40],
+    [7,'w','“绣房里的材料都准备好了，\n我会把制作方法告诉你，你去试试看吧。”','sew','nod',1480,40],
+    [8,'o','“好！我一定认真做好。”','excited','relax',1060,40]
   ].map(([id,speaker,text,action,listen,duration,speed]) =>
     ({id,speaker,text,action,listen,duration,speed,pause:100}));
   const root = document.querySelector('#story');
@@ -123,7 +123,7 @@ function createHomeStory(scene) {
       ready=true;
       return bubble;
     },
-    get available(){return ready&&!active&&!completed},
+    get available(){return ready&&!active},
     get active(){return active},
     start() {
       if(!this.available)return false;
@@ -145,6 +145,7 @@ function createHomeStory(scene) {
       root.setAttribute('aria-hidden','true');
       setTimeout(()=>{
         closing=active=false;
+        if(completed)return; // 重看时不重复触发绣房任务。
         completed=true;
         try {localStorage.setItem(stateKey,'1')} catch {}
         window.dispatchEvent(new CustomEvent('wubang:dialogue-complete',{detail:{stateKey}}));
